@@ -1,0 +1,172 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    margin: 0;
+    padding: 30px 20px;
+    background: #f0f7f1;
+    color: #294b38;
+    line-height: 1.8;
+}
+
+.container,
+.card,
+.section {
+    background: #ffffff;
+    border: 1px solid #dcebe0;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(35, 100, 60, 0.08);
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.container {
+    max-width: 920px;
+    margin: auto;
+    padding: 40px;
+}
+
+.card {
+    max-width: 540px;
+    margin: 20px auto;
+}
+
+.section {
+    border-right: 5px solid #43a66b;
+}
+
+h1, h2, h3, h4 {
+    color: #176b40;
+}
+
+p {
+    color: #607968;
+}
+
+a {
+    color: #21834d;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #125c34;
+}
+
+button {
+    background: #269653;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 16px;
+    margin: 5px 2px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #176b40;
+}
+
+button.secondary {
+    background: #70b987;
+}
+
+button.danger {
+    background: #c45d55;
+}
+
+input,
+textarea,
+select {
+    padding: 11px;
+    border: 1px solid #c9dfcf;
+    border-radius: 9px;
+    background: #fbfefb;
+    font-family: inherit;
+    font-size: 15px;
+    max-width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #43a66b;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e0f2e5;
+    color: #176b40;
+    font-weight: bold;
+}
+
+ul {
+    padding-right: 20px;
+}
+
+li {
+    background: #edf7ef;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.box {
+    background: #eaf6ed;
+    border: 1px dashed #70b987;
+    border-radius: 12px;
+    padding: 17px;
+    text-align: center;
+    color: #21834d;
+}
+
+.highlight {
+    background: #dff2e4 !important;
+    color: #176b40 !important;
+    border: 2px solid #43a66b !important;
+}
+
+pre, code {
+    background: #193e2b;
+    color: #d5f3dc;
+    padding: 8px;
+    border-radius: 7px;
+    overflow-x: auto;
+}
+
+.footer {
+    text-align: center;
+    color: #789180;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #dcebe0;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    input {
+        max-width: 100%;
+    }
+}

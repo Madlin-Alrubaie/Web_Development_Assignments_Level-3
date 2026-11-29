@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الأنشطة الصحية التفاعلية</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+  <div style="max-width: 780px; margin: 0 auto 15px auto; padding-bottom: 10px; border-bottom: 1px solid #d0d7de;">
+    <a href="index.html" style="color: #0769ad; text-decoration: none; font-size: 15px; font-weight: bold;">← العودة إلى الصفحة الرئيسية</a>
+  </div>
+
+  <h1>أنشطة ونصائح صحية تفاعلية</h1>
+  <p class="subtitle">اهتم بصحتك من خلال التغذية المتوازنة والحركة والنوم الجيد والعادات اليومية.</p>
+
+  <div class="section">
+    <h3>1. نصائح التغذية الصحية</h3>
+    <p id="demoText">التغذية المتوازنة تساعد الجسم على الحصول على العناصر الغذائية التي يحتاجها.</p>
+
+    <button id="btnChangeText">نصيحة غذائية</button>
+    <button id="btnChangeHtml">معلومة عن الغذاء</button>
+    <button id="btnToggleClass" class="secondary">تمييز النص</button>
+    <button id="btnCss" class="danger">تغيير لون النص</button>
+  </div>
+
+  <div class="section">
+    <h3>2. الحركة والنشاط البدني</h3>
+    <button id="btnHide">إخفاء النصيحة</button>
+    <button id="btnShow">إظهار النصيحة</button>
+    <button id="btnFade" class="secondary">تأثير التلاشي</button>
+    <button id="btnSlide" class="secondary">تأثير الانزلاق</button>
+
+    <div id="effectBox" class="box">حاول ممارسة نشاط بدني مناسب يوميًا، مثل المشي أو ركوب الدراجة.</div>
+  </div>
+
+  <div class="section">
+    <h3>3. رسالتي الصحية اليومية</h3>
+    <input type="text" id="liveInput" placeholder="اكتب هدفك الصحي اليوم..." />
+    <p>هدفي اليوم: <strong id="livePreview">---</strong></p>
+  </div>
+
+  <div class="section">
+    <h3>4. قائمة الأنشطة الصحية</h3>
+    <input type="text" id="studentItem" placeholder="أضف نشاطًا صحيًا جديدًا..." />
+    <button id="btnAddStudent">إضافة النشاط</button>
+
+    <ul id="studentsList">
+      <li><span>المشي لمدة 20 دقيقة</span> <button class="danger delete-btn">حذف</button></li>
+      <li><span>شرب كمية كافية من الماء</span> <button class="danger delete-btn">حذف</button></li>
+    </ul>
+  </div>
+
+  <script src="jquery-3.7.1.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      $("#btnChangeText").click(function () {
+        $("#demoText").text("احرص على تناول الخضروات والفواكه ضمن وجباتك اليومية.");
+      });
+
+      $("#btnChangeHtml").click(function () {
+        $("#demoText").html("الغذاء المتوازن يشمل <u>الخضروات والفواكه</u> و <strong>مصادر البروتين والحبوب</strong>.");
+      });
+
+      $("#btnToggleClass").click(function () {
+        $("#demoText").toggleClass("highlight");
+      });
+
+      $("#btnCss").click(function () {
+        $("#demoText").css({
+          "color": "#c1121f",
+          "font-size": "18px",
+          "font-weight": "bold"
+        });
+      });
+
+      $("#btnHide").click(function () {
+        $("#effectBox").hide(400);
+      });
+
+      $("#btnShow").click(function () {
+        $("#effectBox").show(400);
+      });
+
+      $("#btnFade").click(function () {
+        $("#effectBox").fadeToggle(500);
+      });
+
+      $("#btnSlide").click(function () {
+        $("#effectBox").slideToggle(500);
+      });
+
+      $("#liveInput").on("keyup", function () {
+        let txt = $(this).val();
+
+        if (txt !== "") {
+          $("#livePreview").text(txt);
+        } else {
+          $("#livePreview").text("---");
+        }
+      });
+
+      $("#liveInput").focus(function () {
+        $(this).css("background-color", "#fff9db");
+      });
+
+      $("#liveInput").blur(function () {
+        $(this).css("background-color", "#ffffff");
+      });
+
+      $("#btnAddStudent").click(function () {
+        let student = $("#studentItem").val().trim();
+
+        if (student === "") {
+          return;
+        }
+
+        $("#studentsList").append(
+          "<li><span>" + student + "</span> <button class='danger delete-btn'>حذف</button></li>"
+        );
+
+        $("#studentItem").val("");
+      });
+
+      $("#studentsList").on("click", ".delete-btn", function () {
+        $(this).parent().fadeOut(300, function () {
+          $(this).remove();
+        });
+      });
+
+    });
+  </script>
+</body>
+</html>
+
